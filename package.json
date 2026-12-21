@@ -1,0 +1,10 @@
+{
+  "name": "sigma67-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": { "playwright-core": "^1.50.0" }
+}

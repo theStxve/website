@@ -1,0 +1,13 @@
+{
+  "spotifyArtist": "6PFmHjNQRtdGAKw7Uyd5qO",
+  "artistName": "Stxve17",
+  "soundcloud": "https://soundcloud.com/stxve17",
+  "topTracks": 6,
+  "hideReleases": ["Stxve17"],
+  "palettes": {
+    "11pm": { "bg": "#20242e", "panel": "#2a303d", "ink": "#e8ecf2", "soft": "#aab3c2", "line": "#4a5263", "mark": "#c3dcf5", "onMark": "#17202c" },
+    "1yA": { "bg": "#1b1c4b", "panel": "#25265e", "ink": "#eeecff", "soft": "#b6b4e4", "line": "#4b4c8f", "mark": "#c6b6ff", "onMark": "#1b1c4b" },
+    "ETHER": { "bg": "#cfd8c8", "panel": "#c0ccb8", "ink": "#1d2b1f", "soft": "#3f503b", "line": "#94a58c", "mark": "#2c5233", "onMark": "#eef4ea" },
+    "SHATTERED": { "bg": "#12291a", "panel": "#1a3624", "ink": "#eaf4e6", "soft": "#a7c2a8", "line": "#3c5e46", "mark": "#f47a52", "onMark": "#20110b" }
+  }
+}

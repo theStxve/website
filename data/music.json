@@ -1,0 +1,314 @@
+{
+ "releases": [
+  {
+   "id": "3jU7JRqLmYbGbG4Wttl4jf",
+   "name": "11pm",
+   "date": "2025-11-11",
+   "palette": {
+    "bg": "oklch(0.26 0.009 266)",
+    "panel": "oklch(0.31 0.010 266)",
+    "ink": "oklch(0.95 0.003 266)",
+    "soft": "oklch(0.78 0.008 266)",
+    "line": "oklch(0.45 0.010 266)",
+    "mark": "oklch(0.85 0.017 266)",
+    "onMark": "oklch(0.22 0.008 266)"
+   },
+   "tracks": [
+    {
+     "id": "7kAepamzdCLX5MKYAvHnuE",
+     "title": "unseen",
+     "ms": 240000
+    },
+    {
+     "id": "79Fstw6RB81EM1UtVDhbfG",
+     "title": "unheard",
+     "ms": 240000
+    },
+    {
+     "id": "3LtHk42oK4NIUH5pJp9SLl",
+     "title": "unspoken",
+     "ms": 238776
+    }
+   ]
+  },
+  {
+   "id": "4TB2q52vyw50BNdXh4yJ2H",
+   "name": "1yA",
+   "date": "2025-09-14",
+   "palette": {
+    "bg": "oklch(0.26 0.050 277)",
+    "panel": "oklch(0.31 0.055 277)",
+    "ink": "oklch(0.95 0.015 277)",
+    "soft": "oklch(0.78 0.040 277)",
+    "line": "oklch(0.45 0.055 277)",
+    "mark": "oklch(0.85 0.090 277)",
+    "onMark": "oklch(0.22 0.040 277)"
+   },
+   "tracks": [
+    {
+     "id": "5Yvb7Tf9yF2Ix5MoGiRqlG",
+     "title": "1yA",
+     "ms": 233959
+    }
+   ]
+  },
+  {
+   "id": "096oTr1F16e1rsX6CiKwuS",
+   "name": "ETHER",
+   "date": "2025-07-11",
+   "palette": {
+    "bg": "oklch(0.26 0.024 120)",
+    "panel": "oklch(0.31 0.026 120)",
+    "ink": "oklch(0.95 0.007 120)",
+    "soft": "oklch(0.78 0.019 120)",
+    "line": "oklch(0.45 0.026 120)",
+    "mark": "oklch(0.85 0.043 120)",
+    "onMark": "oklch(0.22 0.019 120)"
+   },
+   "tracks": [
+    {
+     "id": "41jLRPD5gdYpNbvYTfy5Pn",
+     "title": "VISION",
+     "ms": 259519
+    },
+    {
+     "id": "1GTBJH3zpgGtbYRAHoDNlG",
+     "title": "FRAGMENT",
+     "ms": 177639
+    },
+    {
+     "id": "4BxBjXzzptHMSGUyGTAfBx",
+     "title": "WEIGHTLESS",
+     "ms": 205219
+    },
+    {
+     "id": "2feMA3nRcYy7Im2M6YbOBi",
+     "title": "SUMMIT",
+     "ms": 156279
+    },
+    {
+     "id": "6tOTikW22b5L8Ab8tv9MHX",
+     "title": "LOST",
+     "ms": 195790
+    },
+    {
+     "id": "0dOb05crIExExMuqgcE9kT",
+     "title": "ECHOES",
+     "ms": 197215
+    },
+    {
+     "id": "2Vtz8aGOWGZ1HXVr9GGvAF",
+     "title": "HORIZON",
+     "ms": 208831
+    },
+    {
+     "id": "2cjZZnpN744CSRyxqkwA80",
+     "title": "CANT.ESCAPE",
+     "ms": 148253
+    },
+    {
+     "id": "1feSIJH4jguPi2JZq9WlaD",
+     "title": "DIE.WITH.THEM",
+     "ms": 154679
+    },
+    {
+     "id": "73x2usHUDwCOk50SAHBS3b",
+     "title": "STARS",
+     "ms": 196799
+    },
+    {
+     "id": "6idljdinoz378iZfYTVyOT",
+     "title": "INFINITY",
+     "ms": 159959
+    }
+   ]
+  },
+  {
+   "id": "3aZScQV3JL8A9gEqRuVaw4",
+   "name": "SHATTERED",
+   "date": "2025-06-27",
+   "palette": {
+    "bg": "oklch(0.26 0.050 134)",
+    "panel": "oklch(0.31 0.055 134)",
+    "ink": "oklch(0.95 0.015 134)",
+    "soft": "oklch(0.78 0.040 134)",
+    "line": "oklch(0.45 0.055 134)",
+    "mark": "oklch(0.85 0.090 134)",
+    "onMark": "oklch(0.22 0.040 134)"
+   },
+   "tracks": [
+    {
+     "id": "4tP3WEcxwjS0WmPVxUQN2J",
+     "title": "INTRO",
+     "ms": 96000
+    },
+    {
+     "id": "6L6bG6HOlPKB0OtIMFS9Nv",
+     "title": "FOCUS",
+     "ms": 227308
+    },
+    {
+     "id": "2HpnDUpHKwM63MqaIhIr6M",
+     "title": "RESET",
+     "ms": 193022
+    },
+    {
+     "id": "7a3nUqvJe4nTYj9i88TShl",
+     "title": "PULL UP",
+     "ms": 131050
+    },
+    {
+     "id": "7p4Jh0bLqNpnlhLSbzFAQw",
+     "title": "GLIDE",
+     "ms": 168355
+    },
+    {
+     "id": "42v81dBrzJCt2BXmJthuVi",
+     "title": "LET GO",
+     "ms": 166896
+    },
+    {
+     "id": "4w5l6JPw9mR0ukKkEN55zn",
+     "title": "NO REGRETS",
+     "ms": 180995
+    },
+    {
+     "id": "1wC8OOpKAAeO0EWEEh62qK",
+     "title": "IM GOING INSANE",
+     "ms": 238751
+    },
+    {
+     "id": "26xnYg45m6dnKmRgdVRXcO",
+     "title": "KEEP UP",
+     "ms": 240000
+    }
+   ]
+  },
+  {
+   "id": "5k0q4WcOV9zZpLnXR2tZar",
+   "name": "Stxve17",
+   "date": "2025-05-20",
+   "palette": {
+    "bg": "oklch(0.26 0.026 335)",
+    "panel": "oklch(0.31 0.029 335)",
+    "ink": "oklch(0.95 0.008 335)",
+    "soft": "oklch(0.78 0.021 335)",
+    "line": "oklch(0.45 0.029 335)",
+    "mark": "oklch(0.85 0.047 335)",
+    "onMark": "oklch(0.22 0.021 335)"
+   },
+   "tracks": [
+    {
+     "id": "1KEOICoiLerTYsYmhTQIHh",
+     "title": "Stxve17",
+     "ms": 175776
+    }
+   ]
+  }
+ ],
+ "tracks": [
+  {
+   "id": 2152050321,
+   "title": "maman jai mal - best part looped",
+   "plays": 14376,
+   "url": "https://soundcloud.com/stxve17/maman-jai-mal-best-part-looped"
+  },
+  {
+   "id": 2097502779,
+   "title": "Lauter Backfisch",
+   "plays": 14177,
+   "url": "https://soundcloud.com/stxve17/lauter-backfisch"
+  },
+  {
+   "id": 2210998682,
+   "title": "xoxo - Feng (Remix)",
+   "plays": 7032,
+   "url": "https://soundcloud.com/stxve17/xoxo-feng-remix"
+  },
+  {
+   "id": 1542981766,
+   "title": "Crystal Castles - Empathy [Remix] [Perfect Loop]",
+   "plays": 2311,
+   "url": "https://soundcloud.com/stxve17/crystal-castles-empathy"
+  },
+  {
+   "id": 2095037766,
+   "title": "She Will x Y-3",
+   "plays": 2218,
+   "url": "https://soundcloud.com/stxve17/she-will-x-y-3"
+  },
+  {
+   "id": 2041511816,
+   "title": "Lucio X My Love [extended] [ycurt mix]",
+   "plays": 1686,
+   "url": "https://soundcloud.com/stxve17/lucio-x-my-love-extended"
+  },
+  {
+   "id": 1906592198,
+   "title": "#DeadPop [mashup #brooklynbloodpop X dead inside]",
+   "plays": 686,
+   "url": "https://soundcloud.com/stxve17/deadpop-mashup"
+  },
+  {
+   "id": 2123270835,
+   "title": "empathy x 069 [stxve17 edit]",
+   "plays": 514,
+   "url": "https://soundcloud.com/stxve17/empathy-x-069-stxve17-edit"
+  },
+  {
+   "id": 2042395056,
+   "title": "die_luciohörend.mp3",
+   "plays": 230,
+   "url": "https://soundcloud.com/stxve17/die-luciohoerend-mp3"
+  },
+  {
+   "id": 2187636327,
+   "title": "zahide x pasha",
+   "plays": 204,
+   "url": "https://soundcloud.com/stxve17/zah1de-x-pasha"
+  },
+  {
+   "id": 2266824959,
+   "title": "Y3 x Menge Problems (mashup)",
+   "plays": 151,
+   "url": "https://soundcloud.com/stxve17/y3-mashup"
+  },
+  {
+   "id": 2129511399,
+   "title": "glock unterm kleid x saka wasser",
+   "plays": 76,
+   "url": "https://soundcloud.com/stxve17/glock-unterm-kleid-x-saka"
+  },
+  {
+   "id": 2093633541,
+   "title": "Saka Wasser x Be with me 2009",
+   "plays": 63,
+   "url": "https://soundcloud.com/stxve17/saka-wasser-x-be-with-me-2009"
+  },
+  {
+   "id": 2118367446,
+   "title": "mein akh x VOID EP",
+   "plays": 47,
+   "url": "https://soundcloud.com/stxve17/mein-akh-x-void-ep"
+  },
+  {
+   "id": 2406908331,
+   "title": "☆LastMinute☆",
+   "plays": 34,
+   "url": "https://soundcloud.com/stxve17/lastminute"
+  },
+  {
+   "id": 2156312721,
+   "title": "stirb doppelt",
+   "plays": 31,
+   "url": "https://soundcloud.com/stxve17/stirb-doppelt"
+  },
+  {
+   "id": 2201870495,
+   "title": "selfdestructionworldwidebroadcast aesthetic mix",
+   "plays": 20,
+   "url": "https://soundcloud.com/stxve17/selfdestructionworldwidebroadc"
+  }
+ ],
+ "playsUpdated": "2026-12-21T21:39:46.838Z"
+}

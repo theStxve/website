@@ -1,0 +1,22 @@
+[
+  { "group": "Android", "apps": [
+    { "repo": "csmJam", "name": "csmJam", "en": "Plays the same song in sync on several phones, even without internet.", "de": "Mehrere Handys spielen synchron denselben Song, auch ohne Internet." },
+    { "repo": "vibeFlow2", "name": "vibeFlow2", "en": "A live wallpaper that flows and reacts to music.", "de": "Live-Wallpaper, das fließt und auf Musik reagiert." },
+    { "repo": "EmailBot", "name": "EmailBot", "en": "Sends emails on a schedule, once or on repeat.", "de": "Verschickt E-Mails nach Zeitplan, einmalig oder regelmäßig." },
+    { "repo": "SaD-App", "name": "Stadt als Dungeon", "en": "A game that turns your city into a dungeon. It only reveals places you have actually been to.", "de": "Spiel, das deine Stadt in einen Dungeon verwandelt. Aufgedeckt wird nur, wo du wirklich warst." },
+    { "repo": "sprintende-sprinter", "name": "Sprintende Sprinter", "en": "A virtual runner shows you whether you will arrive on time.", "de": "Ein virtueller Läufer zeigt dir, ob du rechtzeitig ankommst.", "fork": true },
+    { "repo": "phone-as-cam-app", "name": "Phone as Cam", "en": "Turns an old phone into a security camera.", "de": "Macht aus einem alten Handy eine Überwachungskamera.", "fork": true }
+  ] },
+  { "group": "Desktop", "apps": [
+    { "repo": "autoLoop", "name": "autoLoop", "en": "Finds the point where a video loops seamlessly.", "de": "Findet in Videos die Stelle, an der sie sich nahtlos wiederholen." },
+    { "repo": "AutoEditMaker_customUI", "name": "AutoEditMaker", "en": "Cuts clips to the beat of a song automatically.", "de": "Schneidet Clips automatisch auf die Beats eines Songs.", "fork": true },
+    { "repo": "alles", "name": "alles", "en": "Searches and manages every file on your PC.", "de": "Durchsucht und verwaltet alle Dateien auf dem PC." },
+    { "repo": "ypriteConv", "name": "ypriteConv", "en": "Converts files right on your own computer.", "de": "Wandelt Dateien direkt auf dem eigenen Rechner um." },
+    { "repo": "pcStayAwake", "name": "pcStayAwake", "en": "Keeps your PC and screen awake, no admin rights needed.", "de": "Hält PC und Bildschirm wach, ohne Adminrechte." },
+    { "repo": "antigravity_notification_2.0", "name": "Antigravity Notification", "en": "Plays a sound as soon as Antigravity is done.", "de": "Spielt einen Ton, sobald Antigravity fertig ist.", "fork": true },
+    { "repo": "flyingFish", "name": "Flying Fish", "en": "A small arcade game: catch the fish before they fall.", "de": "Kleines Arcade-Spiel: Fische fangen, bevor sie fallen." }
+  ] },
+  { "group": "Browser", "apps": [
+    { "repo": "spotMachineGHP", "name": "Spotify Time Machine", "en": "Analyses your Spotify history, entirely in the browser.", "de": "Wertet deinen Spotify-Verlauf aus, komplett im Browser.", "url": "https://thestxve.github.io/spotMachineGHP/" }
+  ] }
+]

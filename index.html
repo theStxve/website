@@ -1,807 +1,181 @@
 <!DOCTYPE html>
-<html lang="de">
+<!-- Automatisch erzeugt: Änderungen gehören in scripts/build.mjs, style.css oder data/. -->
+<html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SIGMA 67</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-de="Stxve17: Musik und Apps">Stxve17: Music and apps</title>
+<meta name="description" content="Music, mashups and apps by Stxve17. Releases on Spotify, mashups on SoundCloud, clips on TikTok and code on GitHub.">
+<link rel="canonical" href="https://sigma67.de/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sigma67.de/">
+<meta property="og:title" content="Stxve17: Music and apps">
+<meta property="og:description" content="Music, mashups and apps by Stxve17. Releases on Spotify, mashups on SoundCloud, clips on TikTok and code on GitHub.">
+<meta property="og:image" content="https://sigma67.de/assets/logo.jpg">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preload" href="assets/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --cyan:#00ffcc;--magenta:#ff00aa;--green:#00ff88;
-  --border:rgba(0,255,200,0.25);--bg:rgba(0,0,0,0.8);
-}
-
-/* ── MOBILE: cursor normal ── */
-body{height:100vh;overflow:hidden;background:#000;font-family:"Orbitron",sans-serif;color:#fff;}
-@media (pointer:fine){ body{ cursor:none; } }
-
-canvas{position:fixed;inset:0;z-index:0;}
-.scanlines{position:fixed;inset:0;z-index:1;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);pointer-events:none;}
-.vignette{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,0.75) 100%);pointer-events:none;}
-
-/* GLITCH OVERLAY */
-#glitchOverlay{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;display:none;}
-#glitchOverlay.active{display:block;animation:glitchOverlayAnim 3s forwards;}
-@keyframes glitchOverlayAnim{
-  0%{opacity:0;}2%{opacity:1;}4%{opacity:0;}6%{opacity:0.8;}8%{opacity:0;}
-  10%{opacity:0.6;}12%{opacity:0;}50%{opacity:0;}52%{opacity:0.4;}54%{opacity:0;}
-  99%{opacity:0;}100%{opacity:0;display:none;}
-}
-.glitch-line{position:absolute;left:0;right:0;height:2px;background:var(--cyan);mix-blend-mode:screen;}
-.glitch-bar{position:absolute;left:0;right:0;background:rgba(255,0,170,0.15);}
-
-/* VOID MODE */
-body.void-mode{filter:invert(1) hue-rotate(180deg);}
-body.void-mode canvas{filter:invert(1);}
-
-.wrapper{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:28px;padding:0 16px;}
-
-h1{
-  font-size:clamp(36px,9vw,108px);font-weight:900;letter-spacing:0.18em;color:#fff;
-  text-shadow:0 0 8px var(--cyan),0 0 22px var(--cyan),0 0 55px rgba(0,255,200,0.35);
-  animation:titlePulse 4s ease-in-out infinite,glitch 7s infinite;position:relative;
-}
-h1::before,h1::after{content:"SIGMA 67";position:absolute;top:0;left:0;width:100%;opacity:0;}
-h1::before{color:var(--magenta);animation:glitchTop 7s infinite;clip-path:polygon(0 0,100% 0,100% 38%,0 38%);}
-h1::after{color:var(--cyan);animation:glitchBot 7s infinite;clip-path:polygon(0 62%,100% 62%,100% 100%,0 100%);}
-
-@keyframes titlePulse{
-  0%,100%{text-shadow:0 0 8px var(--cyan),0 0 22px var(--cyan),0 0 55px rgba(0,255,200,0.35);}
-  50%{text-shadow:0 0 12px var(--cyan),0 0 38px var(--cyan),0 0 90px rgba(0,255,200,0.55);}
-}
-@keyframes glitch{0%,89%,100%{transform:translate(0);}90%{transform:translate(-2px,1px);}91%{transform:translate(2px,-1px);}92%{transform:translate(0);}}
-@keyframes glitchTop{0%,89%,100%{opacity:0;transform:translate(0);}90%{opacity:0.8;transform:translate(3px,-2px);}91%{opacity:0;}92%{opacity:0.5;transform:translate(-3px,0);}93%{opacity:0;}}
-@keyframes glitchBot{0%,89%,100%{opacity:0;transform:translate(0);}90%{opacity:0.6;transform:translate(-4px,2px);}91%{opacity:0.4;transform:translate(4px,0);}92%{opacity:0;}}
-
-.subtitle{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:0.4em;color:rgba(0,255,200,0.45);margin-top:-10px;}
-#callsignDisplay{font-family:"Share Tech Mono",monospace;font-size:10px;letter-spacing:0.25em;color:rgba(0,255,200,0.6);margin-top:-20px;min-height:14px;}
-
-.status-bar{display:flex;gap:20px;font-family:"Share Tech Mono",monospace;font-size:10px;color:rgba(0,255,200,0.45);letter-spacing:0.2em;flex-wrap:wrap;justify-content:center;}
-.status-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 1.8s infinite;vertical-align:middle;margin-right:5px;}
-.status-dot.red{background:var(--magenta);box-shadow:0 0 6px var(--magenta);animation-delay:.6s;}
-.status-dot.yellow{background:#ffcc00;box-shadow:0 0 6px #ffcc00;animation-delay:1.2s;}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
-
-.sigma-score{font-family:"Share Tech Mono",monospace;font-size:11px;color:rgba(0,255,200,0.5);letter-spacing:0.2em;}
-#scoreVal{color:#fff;font-size:13px;font-weight:700;text-shadow:0 0 8px var(--cyan);}
-
-.links{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
-.links a{font-family:"Share Tech Mono",monospace;font-size:13px;color:#fff;text-decoration:none;letter-spacing:0.12em;padding:10px 22px;border:1px solid rgba(0,255,200,0.45);background:rgba(0,0,0,0.55);transition:all 0.15s ease;backdrop-filter:blur(4px);}
-.links a:hover,.links a:focus{border-color:var(--cyan);color:#000;background:var(--cyan);text-shadow:none;box-shadow:0 0 20px rgba(0,255,200,0.4);outline:none;}
-
-/* CURSOR – nur für Maus-Geräte einblenden */
-.cursor-outer,.cursor-inner,.trail-dot{display:none;}
-@media (pointer:fine){
-  .cursor-outer{display:block;position:fixed;width:28px;height:28px;border:1px solid rgba(0,255,200,0.55);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .12s,height .12s,border-color .12s;}
-  .cursor-inner{display:block;position:fixed;width:4px;height:4px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 6px var(--cyan);}
-  .trail-dot{display:block;position:fixed;width:3px;height:3px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:opacity .4s;}
-}
-
-.terminal{position:fixed;bottom:18px;right:18px;font-family:"Share Tech Mono",monospace;font-size:11px;color:var(--green);opacity:0.7;z-index:6;letter-spacing:0.05em;}
-.terminal::after{content:'_';animation:blink 1s infinite;}
-
-/* CORE PANEL – responsive */
-.core-panel{position:fixed;bottom:0;left:0;width:320px;max-width:100%;padding:16px;background:var(--bg);border:1px solid var(--border);font-family:"Share Tech Mono",monospace;color:var(--cyan);z-index:6;backdrop-filter:blur(10px);transition:transform .3s ease;}
-.core-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0.45;}
-.core-title{font-size:10px;letter-spacing:0.3em;color:rgba(0,255,200,0.45);margin-bottom:12px;}
-.btn-row{display:flex;flex-direction:column;gap:3px;}
-
-/* Mobile: panel collapsed by default, toggle button */
-.panel-toggle{display:none;}
-@media (max-width:600px){
-  .terminal{display:none;}
-  .core-panel{transform:translateY(calc(100% - 42px));border-radius:0;}
-  .core-panel.open{transform:translateY(0);}
-  .panel-toggle{
-    display:block;position:absolute;top:-1px;left:50%;transform:translateX(-50%) translateY(-100%);
-    background:var(--bg);border:1px solid var(--border);border-bottom:none;
-    font-family:"Share Tech Mono",monospace;font-size:10px;color:var(--cyan);
-    padding:5px 18px;letter-spacing:.15em;cursor:pointer;
-  }
-  .wrapper{padding-bottom:50px;}
-  .coords{display:none;}
-}
-
-button{width:100%;background:transparent;border:1px solid rgba(0,255,200,0.15);color:var(--cyan);padding:7px 10px;cursor:pointer;font-size:11px;font-family:"Share Tech Mono",monospace;text-align:left;letter-spacing:0.05em;transition:all .12s;}
-button:hover{background:rgba(0,255,200,0.08);border-color:rgba(0,255,200,0.4);text-shadow:0 0 8px var(--cyan);}
-button:focus{outline:2px solid var(--cyan);outline-offset:2px;}
-button.active{border-color:var(--cyan);background:rgba(0,255,200,0.1);color:#fff;}
-@media (pointer:fine){ button{cursor:none;} }
-
-#gameArea{margin-top:12px;min-height:80px;font-size:11px;line-height:1.7;color:rgba(0,255,200,0.85);}
-#gameArea input{background:rgba(0,255,200,0.05);border:1px solid rgba(0,255,200,0.3);color:#fff;padding:6px 9px;font-family:"Share Tech Mono",monospace;font-size:11px;outline:none;cursor:text;letter-spacing:.08em;}
-#gameArea input::placeholder{color:rgba(0,255,200,0.3);}
-#gameArea input:focus{border-color:var(--cyan);box-shadow:0 0 8px rgba(0,255,200,0.15);outline:2px solid rgba(0,255,200,0.4);}
-
-.cipher-wrap{display:flex;flex-direction:column;gap:7px;}
-.cipher-code{font-size:11px;color:#fff;letter-spacing:.1em;padding:6px 8px;border:1px solid rgba(0,255,200,0.2);background:rgba(0,255,200,0.04);word-break:break-all;line-height:1.9;}
-.cipher-hint{font-size:10px;color:rgba(0,255,200,0.4);}
-.cipher-row{display:flex;gap:6px;}
-.cipher-row input{flex:1;}
-.verify-btn{width:auto!important;padding:6px 14px;flex-shrink:0;}
-
-.result-ok{color:var(--green);text-shadow:0 0 8px var(--green);}
-.result-fail{color:var(--magenta);text-shadow:0 0 8px var(--magenta);}
-.big-click{font-size:20px;font-weight:700;color:#fff;text-shadow:0 0 14px var(--cyan);letter-spacing:.3em;animation:pulse .5s ease-in-out infinite alternate;}
-@keyframes pulse{from{opacity:1;}to{opacity:0.4;}}
-
-.void-count{font-size:30px;font-weight:700;color:#fff;letter-spacing:.1em;line-height:1;}
-.void-label{font-size:10px;color:rgba(0,255,200,0.4);margin-bottom:4px;}
-
-.type-target{font-size:11px;color:#fff;padding:6px 8px;border:1px solid rgba(0,255,200,0.2);background:rgba(0,0,0,0.4);margin-bottom:6px;letter-spacing:.08em;line-height:1.8;}
-.type-target span.done{color:var(--green);}
-.type-target span.wrong{color:var(--magenta);text-decoration:underline;}
-.type-target span.current{background:rgba(0,255,200,0.2);}
-
-.signal-grid{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
-.signal-btn{width:64px;height:32px;font-size:11px;display:flex;align-items:center;justify-content:center;transition:all .1s;}
-.signal-btn.lit{border-color:var(--cyan)!important;color:#000!important;background:var(--cyan)!important;box-shadow:0 0 10px rgba(0,255,200,0.5);}
-.signal-btn.wrong-flash{border-color:var(--magenta)!important;background:rgba(255,0,170,0.15)!important;}
-
-.hack-dots{display:flex;gap:8px;margin:6px 0;}
-.hack-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,255,200,0.3);}
-.hack-dot.filled{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 6px var(--cyan);}
-.hack-numpad{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px;}
-.hack-numpad button{padding:5px 0;font-size:12px;width:100%;}
-.hack-attempt{font-size:10px;color:rgba(0,255,200,0.5);margin-top:4px;}
-
-.coords{position:fixed;top:18px;right:18px;font-family:"Share Tech Mono",monospace;font-size:10px;color:rgba(0,255,200,0.3);z-index:6;letter-spacing:.1em;}
-
-.corner{position:fixed;width:18px;height:18px;z-index:5;opacity:0.35;}
-.corner-tl{top:12px;left:12px;border-top:1px solid var(--cyan);border-left:1px solid var(--cyan);}
-.corner-tr{top:12px;right:12px;border-top:1px solid var(--cyan);border-right:1px solid var(--cyan);}
-.corner-bl{bottom:12px;left:12px;border-bottom:1px solid var(--cyan);border-left:1px solid var(--cyan);}
-.corner-br{bottom:12px;right:12px;border-bottom:1px solid var(--cyan);border-right:1px solid var(--cyan);}
-
-#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);font-family:"Share Tech Mono",monospace;font-size:12px;color:#000;background:var(--cyan);padding:8px 20px;z-index:200;letter-spacing:.15em;opacity:0;transition:opacity .3s;pointer-events:none;}
-#toast.show{opacity:1;}
-
-#secretReveal{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,0.92);font-family:"Share Tech Mono",monospace;text-align:center;padding:20px;}
-#secretReveal.active{display:flex;}
-#secretReveal h2{font-family:"Orbitron",sans-serif;font-size:clamp(24px,5vw,52px);color:var(--cyan);text-shadow:0 0 20px var(--cyan),0 0 60px rgba(0,255,200,0.4);letter-spacing:.2em;animation:pulse 1s infinite alternate;}
-#secretReveal p{color:rgba(0,255,200,0.6);font-size:12px;margin-top:16px;letter-spacing:.2em;}
-#secretReveal .close-btn{margin-top:24px;width:auto;padding:8px 24px;}
-
-#idleWarning{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:"Share Tech Mono",monospace;font-size:13px;color:var(--magenta);text-shadow:0 0 12px var(--magenta);letter-spacing:.2em;z-index:10;display:none;text-align:center;pointer-events:none;}
-#idleWarning.show{display:block;animation:idlePulse 1s infinite alternate;}
-@keyframes idlePulse{from{opacity:1;}to{opacity:0.3;}}
-
-/* Reduced motion */
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms!important;transition-duration:.01ms!important;}
-}
+:root{--bg:#20242e;--panel:#2a303d;--ink:#e8ecf2;--soft:#aab3c2;--line:#4a5263;--mark:#c3dcf5;--onMark:#17202c}
+:root:has(#r-3jU7JRqLmYbGbG4Wttl4jf:checked) .is-3jU7JRqLmYbGbG4Wttl4jf{display:block}
+:root:has(#r-4TB2q52vyw50BNdXh4yJ2H:checked){--bg:#1b1c4b;--panel:#25265e;--ink:#eeecff;--soft:#b6b4e4;--line:#4b4c8f;--mark:#c6b6ff;--onMark:#1b1c4b}
+:root:has(#r-4TB2q52vyw50BNdXh4yJ2H:checked) .is-4TB2q52vyw50BNdXh4yJ2H{display:block}
+:root:has(#r-096oTr1F16e1rsX6CiKwuS:checked){--bg:#cfd8c8;--panel:#c0ccb8;--ink:#1d2b1f;--soft:#3f503b;--line:#94a58c;--mark:#2c5233;--onMark:#eef4ea}
+:root:has(#r-096oTr1F16e1rsX6CiKwuS:checked) .is-096oTr1F16e1rsX6CiKwuS{display:block}
+:root:has(#r-3aZScQV3JL8A9gEqRuVaw4:checked){--bg:#12291a;--panel:#1a3624;--ink:#eaf4e6;--soft:#a7c2a8;--line:#3c5e46;--mark:#f47a52;--onMark:#20110b}
+:root:has(#r-3aZScQV3JL8A9gEqRuVaw4:checked) .is-3aZScQV3JL8A9gEqRuVaw4{display:block}
 </style>
 </head>
 <body>
+<nav aria-label="Sections" data-de-aria-label="Bereiche">
+  <a href="#channels" data-de="Kanäle">Channels</a>
+  <a href="#releases">Releases</a>
+  <a href="#mashups">Mashups</a>
+  <a href="#apps">Apps</a>
+</nav>
+<main>
+  <header class="area intro" id="channels">
+    <h1>Stxve17</h1>
+    <p class="lead" data-de="Ich mache Musik, Mashups und Apps. Hier findest du alles an einem Ort.">I make music, mashups and apps. You can find all of it here.</p>
+    <ul class="channels">
+      <li><a href="https://open.spotify.com/artist/6PFmHjNQRtdGAKw7Uyd5qO" target="_blank" rel="noopener"><strong>Spotify</strong><span data-de="Eigene Releases">My own releases</span></a></li>
+      <li><a href="https://soundcloud.com/stxve17" target="_blank" rel="noopener"><strong>SoundCloud</strong><span data-de="Mashups und Remixes">Mashups and remixes</span></a></li>
+      <li><a href="https://www.tiktok.com/@thesteve2017" target="_blank" rel="noopener"><strong>TikTok</strong><span>@thesteve2017</span></a></li>
+      <li><a href="https://github.com/theStxve" target="_blank" rel="noopener"><strong>GitHub</strong><span data-de="Apps und Tools">Apps and tools</span></a></li>
+    </ul>
+  </header>
 
-<canvas id="matrix" aria-hidden="true"></canvas>
-<div class="scanlines" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div id="glitchOverlay" aria-hidden="true"></div>
-
-<div class="corner corner-tl" aria-hidden="true"></div>
-<div class="corner corner-tr" aria-hidden="true"></div>
-<div class="corner corner-bl" aria-hidden="true"></div>
-<div class="corner corner-br" aria-hidden="true"></div>
-
-<div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
-<div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
-
-<div id="toast" role="status" aria-live="polite"></div>
-<div id="idleWarning" aria-hidden="true">WARNING: USER ABSENT<br><span style="font-size:10px;color:rgba(255,0,170,0.6)">move to resume</span></div>
-
-<div id="secretReveal" role="dialog" aria-modal="true" aria-label="Classified Access Unlocked">
-  <h2>SECHSSIEBEN</h2>
-  <p>// CLASSIFIED ACCESS UNLOCKED //<br><br>du hast das versteckte wort gefunden.<br>sigma level: <span style="color:#fff">TRANSCENDED</span></p>
-  <button class="close-btn" onclick="closeSecret()">&gt; schließen</button>
-</div>
-
-<div class="wrapper">
-  <div>
-    <h1>SIGMA 67</h1>
-    <p class="subtitle">CORE SYSTEM ONLINE</p>
-    <p id="callsignDisplay"></p>
-  </div>
-
-  <div class="status-bar" role="status">
-    <span><span class="status-dot" aria-hidden="true"></span>NODE ACTIVE</span>
-    <span><span class="status-dot yellow" aria-hidden="true"></span>SIGNAL WEAK</span>
-    <span><span class="status-dot red" id="emotionDot" aria-hidden="true"></span><span id="emotionLabel">EMOTION OFF</span></span>
-  </div>
-
-  <div class="sigma-score">SIGMA SCORE // <span id="scoreVal">0</span></div>
-
-  <nav class="links" aria-label="External links">
-    <a href="https://www.tiktok.com/@thesteve2017" target="_blank" rel="noopener noreferrer">TT NODE</a>
-    <a href="https://soundcloud.com/stxve17" target="_blank" rel="noopener noreferrer">SC STREAM</a>
-    <a href="https://selbsthilfe-hier-buchen.webnode.page/" target="_blank" rel="noopener noreferrer">UNKNOWN</a>
-  </nav>
-</div>
-
-<div class="terminal" id="terminal" aria-hidden="true">&gt; booting core</div>
-<div class="coords" id="coords" aria-hidden="true">X:0000 Y:0000</div>
-
-<div class="core-panel" id="corePanel">
-  <button class="panel-toggle" id="panelToggle" onclick="togglePanel()" aria-expanded="false" aria-controls="corePanel">▲ MODULES</button>
-  <div class="core-title">// SIGMA MODULES</div>
-  <div class="btn-row">
-    <button id="btn-callsign" onclick="toggle('callsign')">&gt; set callsign</button>
-    <button id="btn-reaction" onclick="toggle('reaction')">&gt; reaction test</button>
-    <button id="btn-typing"   onclick="toggle('typing')"  >&gt; typing speed</button>
-    <button id="btn-signal"   onclick="toggle('signal')"  >&gt; signal lock</button>
-    <button id="btn-hack"     onclick="toggle('hack')"    >&gt; hack sequence</button>
-    <button id="btn-cipher"   onclick="toggle('cipher')"  >&gt; cipher unlock</button>
-    <button id="btn-void"     onclick="toggle('void')"    >&gt; void clicker</button>
-  </div>
-  <div id="gameArea"></div>
-</div>
-
-<script>
-/* ═══════════════════════════════════════
-   MOBILE PANEL TOGGLE
-═══════════════════════════════════════ */
-function togglePanel(){
-  const panel=document.getElementById("corePanel");
-  const btn=document.getElementById("panelToggle");
-  const open=panel.classList.toggle("open");
-  btn.textContent=open?"▼ MODULES":"▲ MODULES";
-  btn.setAttribute("aria-expanded", open?"true":"false");
-}
-
-/* ═══════════════════════════════════════
-   AUDIO ENGINE
-═══════════════════════════════════════ */
-const AC = new (window.AudioContext || window.webkitAudioContext)();
-function resumeAC(){ if(AC.state==="suspended") AC.resume(); }
-document.addEventListener("click", resumeAC, {once:true});
-
-function beep(freq=440, dur=0.08, type="square", vol=0.08){
-  try{
-    resumeAC();
-    const o=AC.createOscillator(), g=AC.createGain();
-    o.connect(g); g.connect(AC.destination);
-    o.type=type; o.frequency.value=freq;
-    g.gain.setValueAtTime(vol, AC.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime+dur);
-    o.start(); o.stop(AC.currentTime+dur);
-  }catch(e){}
-}
-function playClick(){ beep(800,0.04,"square",0.06); }
-function playSuccess(){ beep(660,0.08,"sine",0.1); setTimeout(()=>beep(880,0.12,"sine",0.1),90); }
-function playFail(){ beep(200,0.15,"sawtooth",0.08); }
-function playGlitchSound(){
-  try{
-    resumeAC();
-    const buf=AC.createBuffer(1,AC.sampleRate*0.3,AC.sampleRate);
-    const data=buf.getChannelData(0);
-    for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*0.3;
-    const src=AC.createBufferSource(), g=AC.createGain();
-    src.buffer=buf; src.connect(g); g.connect(AC.destination);
-    g.gain.setValueAtTime(0.15,AC.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+0.3);
-    src.start();
-  }catch(e){}
-}
-function playAmbient(){
-  try{
-    resumeAC();
-    const o1=AC.createOscillator(), o2=AC.createOscillator();
-    const g=AC.createGain(), filter=AC.createBiquadFilter();
-    o1.type="sine"; o1.frequency.value=55;
-    o2.type="sine"; o2.frequency.value=58;
-    filter.type="lowpass"; filter.frequency.value=200;
-    o1.connect(filter); o2.connect(filter); filter.connect(g); g.connect(AC.destination);
-    g.gain.value=0.04;
-    o1.start(); o2.start();
-    o1.frequency.linearRampToValueAtTime(60,AC.currentTime+8);
-    o2.frequency.linearRampToValueAtTime(53,AC.currentTime+8);
-    setTimeout(()=>{ try{o1.stop();o2.stop();}catch(e){} setTimeout(playAmbient,2000); },8000);
-  }catch(e){}
-}
-document.addEventListener("click", ()=>{ setTimeout(playAmbient,500); }, {once:true});
-
-/* ═══════════════════════════════════════
-   CURSOR + TRAIL (mouse only)
-═══════════════════════════════════════ */
-const outerCursor = document.getElementById("cursorOuter");
-const innerCursor = document.getElementById("cursorInner");
-const isMouse = window.matchMedia("(pointer:fine)").matches;
-const TRAIL_LEN = 12;
-const trailDots = [];
-
-if(isMouse){
-  for(let i=0;i<TRAIL_LEN;i++){
-    const d=document.createElement("div");
-    d.className="trail-dot";
-    d.setAttribute("aria-hidden","true");
-    d.style.opacity="0";
-    document.body.appendChild(d);
-    trailDots.push({el:d,x:0,y:0});
-  }
-}
-
-let trailPositions=[];
-document.addEventListener("mousemove",e=>{
-  if(!isMouse) return;
-  const x=e.clientX,y=e.clientY;
-  innerCursor.style.left=x+"px"; innerCursor.style.top=y+"px";
-  outerCursor.style.left=x+"px"; outerCursor.style.top=y+"px";
-  document.getElementById("coords").textContent="X:"+String(x).padStart(4,"0")+" Y:"+String(y).padStart(4,"0");
-  trailPositions.unshift({x,y});
-  if(trailPositions.length>TRAIL_LEN) trailPositions.pop();
-  trailDots.forEach((d,i)=>{
-    const p=trailPositions[i];
-    if(!p){d.el.style.opacity="0";return;}
-    d.el.style.left=p.x+"px"; d.el.style.top=p.y+"px";
-    d.el.style.opacity=String((1-(i/TRAIL_LEN))*0.35);
-  });
-  resetIdle();
-});
-document.addEventListener("mousedown",()=>{
-  if(!isMouse) return;
-  outerCursor.style.width=outerCursor.style.height="16px";
-  outerCursor.style.borderColor="rgba(0,255,200,1)";
-  playClick();
-});
-document.addEventListener("mouseup",()=>{
-  if(!isMouse) return;
-  outerCursor.style.width=outerCursor.style.height="28px";
-  outerCursor.style.borderColor="rgba(0,255,200,0.55)";
-});
-document.addEventListener("touchstart",()=>resetIdle(),{passive:true});
-document.addEventListener("touchmove",()=>resetIdle(),{passive:true});
-
-/* ═══════════════════════════════════════
-   TERMINAL
-═══════════════════════════════════════ */
-const termLines=[
-  "&gt; syncing reality...","&gt; sigma core active","&gt; emotion layer OFF",
-  "&gt; system unstable","&gt; scanning for threats","&gt; glyph engine loaded",
-  "&gt; identity: UNKNOWN","&gt; uptime: 67:00:00","&gt; void detected",
-  "&gt; signal locked","&gt; weakness: NONE","&gt; processing...",
-  "&gt; firewall: BYPASSED","&gt; log: all clear","&gt; target: YOU"
-];
-let tIdx=0;
-const termEl=document.getElementById("terminal");
-setInterval(()=>{ tIdx=(tIdx+1)%termLines.length; termEl.innerHTML=termLines[tIdx]; },1600);
-
-/* ═══════════════════════════════════════
-   MATRIX — requestAnimationFrame
-═══════════════════════════════════════ */
-const canvas=document.getElementById("matrix");
-const ctx=canvas.getContext("2d");
-const FS=13;
-let cols,drops,dropAlpha;
-let matrixColor="#00ff88";
-
-function resize(){
-  canvas.width=window.innerWidth; canvas.height=window.innerHeight;
-  cols=Math.floor(canvas.width/FS);
-  drops=Array.from({length:cols},()=>Math.random()*(-(canvas.height/FS)*1.5));
-  dropAlpha=Array.from({length:cols},()=>0.5+Math.random()*0.5);
-}
-window.addEventListener("resize",resize); resize();
-
-const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ\u03b1\u03b2\u03b3\u03b4\u03b5\u03b7\u03b8\u03ba\u03bb\u03bc\u03bd\u03be\u03c0\u03c1\u03c3\u03c4\u03c6\u03c7\u03c8\u03c9\u65e5\u6708\u706b\u6c34\u6728\u91d1\u571f\u30a2\u30a4\u30a6\u30a8\u30aa\u30ab\u30ad\u30af\u30b1\u30b3!@#$%^&*<>?".split("");
-
-let lastFrame=0;
-const FRAME_MS=38; // ~26fps target
-
-function draw(ts){
-  requestAnimationFrame(draw);
-  if(ts-lastFrame < FRAME_MS) return;
-  lastFrame=ts;
-  ctx.fillStyle="rgba(0,0,0,0.048)";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  for(let i=0;i<cols;i++){
-    const y=drops[i]*FS;
-    if(y<0){drops[i]+=0.7;continue;}
-    ctx.globalAlpha=0.9; ctx.fillStyle="#ffffff"; ctx.font=FS+"px monospace";
-    ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*FS,y);
-    ctx.globalAlpha=dropAlpha[i]*0.72; ctx.fillStyle=matrixColor;
-    ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*FS,y+FS);
-    ctx.globalAlpha=1;
-    drops[i]+=0.72;
-    if(y>canvas.height+FS*5&&Math.random()>0.978){
-      drops[i]=-(Math.random()*20+5);
-      dropAlpha[i]=0.5+Math.random()*0.5;
-    }
-  }
-}
-requestAnimationFrame(draw);
-
-/* ═══════════════════════════════════════
-   SCORE — localStorage persistence
-═══════════════════════════════════════ */
-let sigmaScore = parseInt(localStorage.getItem("sigmaScore")||"0",10);
-document.getElementById("scoreVal").textContent = sigmaScore;
-
-function addScore(n){
-  sigmaScore+=n;
-  localStorage.setItem("sigmaScore", sigmaScore);
-  document.getElementById("scoreVal").textContent=sigmaScore;
-  showToast("+" + n + " SIGMA POINTS");
-}
-
-/* Reset score button — hidden easter egg: triple-click on score */
-let scoreClicks=0,scoreClickTimer=null;
-document.getElementById("scoreVal").addEventListener("click",()=>{
-  scoreClicks++;
-  clearTimeout(scoreClickTimer);
-  scoreClickTimer=setTimeout(()=>{ scoreClicks=0; },500);
-  if(scoreClicks>=3){
-    scoreClicks=0;
-    sigmaScore=0;
-    localStorage.setItem("sigmaScore","0");
-    document.getElementById("scoreVal").textContent="0";
-    showToast("SCORE RESET");
-    playGlitchSound();
-  }
-});
-
-/* ═══════════════════════════════════════
-   TOAST
-═══════════════════════════════════════ */
-let toastTimer=null;
-function showToast(msg){
-  const t=document.getElementById("toast");
-  t.textContent=msg; t.classList.add("show");
-  if(toastTimer) clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.classList.remove("show"),1800);
-}
-
-/* ═══════════════════════════════════════
-   GLITCH MODE
-═══════════════════════════════════════ */
-function triggerGlitch(){
-  playGlitchSound();
-  matrixColor="#ff0044";
-  const ov=document.getElementById("glitchOverlay");
-  ov.innerHTML="";
-  for(let i=0;i<12;i++){
-    const line=document.createElement("div");
-    line.className="glitch-line";
-    line.style.top=Math.random()*100+"%";
-    ov.appendChild(line);
-  }
-  for(let i=0;i<4;i++){
-    const bar=document.createElement("div");
-    bar.className="glitch-bar";
-    bar.style.top=Math.random()*100+"%";
-    bar.style.height=Math.floor(Math.random()*40+10)+"px";
-    ov.appendChild(bar);
-  }
-  ov.classList.add("active");
-  setTimeout(()=>{ ov.classList.remove("active"); matrixColor="#00ff88"; },3000);
-  showToast("GLITCH MODE ACTIVATED");
-}
-
-/* ═══════════════════════════════════════
-   VOID MODE (Konami Code)
-═══════════════════════════════════════ */
-const KONAMI=[38,38,40,40,37,39,37,39,66,65];
-let konamiIdx=0, voidMode=false;
-document.addEventListener("keydown",e=>{
-  resetIdle();
-  if(e.key.toLowerCase()==="g") triggerGlitch();
-  if(e.keyCode===KONAMI[konamiIdx]){
-    konamiIdx++;
-    if(konamiIdx===KONAMI.length){
-      konamiIdx=0;
-      voidMode=!voidMode;
-      document.body.classList.toggle("void-mode",voidMode);
-      playGlitchSound();
-      showToast(voidMode?"VOID MODE ENGAGED":"VOID MODE RELEASED");
-      if(voidMode) addScore(100);
-    }
-  } else { konamiIdx=0; }
-});
-
-/* ═══════════════════════════════════════
-   IDLE TIMER
-═══════════════════════════════════════ */
-let idleTimer=null;
-const idleEl=document.getElementById("idleWarning");
-function resetIdle(){
-  idleEl.classList.remove("show");
-  matrixColor="#00ff88";
-  if(idleTimer) clearTimeout(idleTimer);
-  idleTimer=setTimeout(()=>{
-    idleEl.classList.add("show");
-    matrixColor="#ff4400";
-    termEl.innerHTML="&gt; WARNING: USER ABSENT";
-    beep(300,0.3,"sawtooth",0.05);
-  },30000);
-}
-resetIdle();
-
-/* ═══════════════════════════════════════
-   SECRET WORD — stored in JS only, not DOM
-═══════════════════════════════════════ */
-const SECRET_WORD = "sechssieben"; // not injected into DOM
-
-function closeSecret(){
-  document.getElementById("secretReveal").classList.remove("active");
-}
-
-/* ═══════════════════════════════════════
-   MODULES
-═══════════════════════════════════════ */
-let active=null, clicks=0, reactionTimer=null, reactionStart=null;
-
-function toggle(name){
-  const g=document.getElementById("gameArea");
-  if(active) document.getElementById("btn-"+active).classList.remove("active");
-  if(reactionTimer){clearTimeout(reactionTimer);reactionTimer=null;}
-  g.onclick=null;
-  if(active===name){g.innerHTML="";active=null;return;}
-  active=name;
-  document.getElementById("btn-"+name).classList.add("active");
-  if(name==="callsign") initCallsign(g);
-  else if(name==="reaction") initReaction(g);
-  else if(name==="typing") initTyping(g);
-  else if(name==="signal") initSignal(g);
-  else if(name==="hack") initHack(g);
-  else if(name==="cipher") initCipher(g);
-  else if(name==="void") initVoid(g);
-}
-
-/* ── CALLSIGN ── */
-function initCallsign(g){
-  g.innerHTML=`
-    <div style="font-size:10px;color:rgba(0,255,200,0.4);margin-bottom:6px">enter operative callsign</div>
-    <div style="display:flex;gap:6px">
-      <input id="csIn" placeholder="CALLSIGN..." maxlength="16" autocomplete="off" style="flex:1"/>
-      <button onclick="setCallsign()" style="width:auto;padding:6px 12px">set</button>
-    </div>`;
-  document.getElementById("csIn").addEventListener("keydown",e=>{ if(e.key==="Enter") setCallsign(); });
-}
-function setCallsign(){
-  const v=(document.getElementById("csIn").value||"").toUpperCase().trim();
-  if(!v) return;
-  if(v.toLowerCase()===SECRET_WORD){
-    document.getElementById("secretReveal").classList.add("active");
-    playSuccess(); playSuccess();
-    addScore(500);
-    return;
-  }
-  document.getElementById("callsignDisplay").textContent="OPERATIVE: "+v;
-  playSuccess();
-  showToast("CALLSIGN SET: "+v);
-  addScore(10);
-}
-
-/* ── REACTION ── */
-function initReaction(g){
-  g.innerHTML="<span style='color:rgba(0,255,200,0.5)'>wait for signal...</span>";
-  reactionTimer=setTimeout(()=>{
-    reactionTimer=null;
-    reactionStart=Date.now();
-    beep(440,0.05,"square",0.12);
-    g.innerHTML='<div class="big-click">CLICK NOW</div>';
-    g.onclick=()=>{
-      const ms=Date.now()-reactionStart;
-      g.onclick=null;
-      const pts=ms<180?50:ms<260?25:ms<400?10:3;
-      const grade=ms<180?'<span class="result-ok">SIGMA TIER</span>':ms<260?'<span style="color:#ffcc00">DECENT</span>':'<span class="result-fail">TOO SLOW</span>';
-      playSuccess();
-      g.innerHTML=`<div>reaction: <b style="color:#fff;font-size:14px">${ms}ms</b></div>
-        <div style="margin-top:4px">${grade}</div>
-        <button onclick="initReaction(document.getElementById('gameArea'))" style="margin-top:8px;width:auto;padding:5px 14px">&gt; try again</button>`;
-      addScore(pts);
-    };
-  },Math.random()*3000+1200);
-}
-
-/* ── TYPING TEST ── */
-const typingPrompts=[
-  "SIGMA NEVER STOPS","VOID IS ETERNAL","HACK THE SIGNAL","CORE SYSTEM ONLINE","GLITCH IS POWER"
-];
-function initTyping(g){
-  const prompt=typingPrompts[Math.floor(Math.random()*typingPrompts.length)];
-  let typed="", startTime=null, done=false;
-  function render(){
-    let html='<div class="type-target">';
-    for(let i=0;i<prompt.length;i++){
-      if(i<typed.length){
-        const ok=typed[i]===prompt[i];
-        html+=`<span class="${ok?"done":"wrong"}">${prompt[i]}</span>`;
-      } else if(i===typed.length){
-        html+=`<span class="current">${prompt[i]}</span>`;
-      } else {
-        html+=`<span style="color:rgba(255,255,255,0.3)">${prompt[i]}</span>`;
-      }
-    }
-    html+='</div>';
-    html+=`<input id="typIn" autocomplete="off" placeholder="start typing..." style="width:100%" maxlength="${prompt.length}"/>`;
-    g.innerHTML=html;
-    const inp=document.getElementById("typIn");
-    inp.focus();
-    inp.addEventListener("input",e=>{
-      if(done) return;
-      if(!startTime) startTime=Date.now();
-      typed=e.target.value.toUpperCase();
-      if(typed.length<=prompt.length) render();
-      if(typed.length===prompt.length){
-        done=true;
-        const secs=(Date.now()-startTime)/1000;
-        const wpm=Math.round((prompt.split(" ").length/secs)*60);
-        const acc=Math.round(typed.split("").filter((c,i)=>c===prompt[i]).length/prompt.length*100);
-        const pts=Math.round(wpm/2);
-        playSuccess();
-        g.innerHTML=`<div class="result-ok" style="font-size:12px">&gt; COMPLETE</div>
-          <div style="margin-top:6px">WPM: <b style="color:#fff">${wpm}</b> &nbsp; ACC: <b style="color:#fff">${acc}%</b></div>
-          <button onclick="initTyping(document.getElementById('gameArea'))" style="margin-top:8px;width:auto;padding:5px 14px">&gt; new test</button>`;
-        addScore(pts);
-      }
-      inp.addEventListener("keydown",ke=>{ if(ke.key==="Backspace"){ typed=typed.slice(0,-1); render(); }});
-    });
-  }
-  render();
-}
-
-/* ── SIGNAL LOCK ── */
-function initSignal(g){
-  const codes=["SIG","K67","XOR","NULL","VOID","CORE"].sort(()=>Math.random()-.5).slice(0,4);
-  const sequence=[...codes].sort(()=>Math.random()-.5);
-  let step=0, playerSeq=[], lit=-1;
-  let phase="watch";
-
-  function showSeq(idx){
-    if(idx>=sequence.length){ phase="input"; render(); return; }
-    lit=codes.indexOf(sequence[idx]);
-    render();
-    beep(400+lit*80,0.1,"sine",0.1);
-    setTimeout(()=>{ lit=-1; render(); setTimeout(()=>showSeq(idx+1),400); },500);
-  }
-
-  function render(){
-    let html=`<div style="font-size:10px;color:rgba(0,255,200,0.4);margin-bottom:6px">${phase==="watch"?"watch the sequence":"repeat the sequence"} [${step}/${sequence.length}]</div>`;
-    html+='<div class="signal-grid">';
-    codes.forEach((c,i)=>{
-      const isLit=i===lit;
-      html+=`<button class="signal-btn${isLit?" lit":""}" onclick="signalClick(${i})" style="pointer-events:${phase==="watch"?"none":"auto"}">${c}</button>`;
-    });
-    html+='</div>';
-    g.innerHTML=html;
-  }
-
-  window.signalClick=i=>{
-    if(phase!=="input") return;
-    beep(400+i*80,0.08,"sine",0.1);
-    if(codes[i]===sequence[step]){
-      step++;
-      playerSeq.push(i);
-      if(step===sequence.length){
-        playSuccess();
-        g.innerHTML=`<div class="result-ok">&gt; SIGNAL LOCKED<br>sequence verified</div>
-          <button onclick="initSignal(document.getElementById('gameArea'))" style="margin-top:8px;width:auto;padding:5px 14px">&gt; new sequence</button>`;
-        addScore(40);
-      } else { lit=i; render(); setTimeout(()=>{lit=-1;render();},300); }
-    } else {
-      playFail();
-      const btn=g.querySelectorAll(".signal-btn")[i];
-      if(btn){ btn.classList.add("wrong-flash"); setTimeout(()=>btn.classList.remove("wrong-flash"),400); }
-      step=0; playerSeq=[];
-      setTimeout(()=>{ phase="watch"; step=0; showSeq(0); },600);
-    }
-  };
-  render();
-  setTimeout(()=>showSeq(0),600);
-}
-
-/* ── HACK SEQUENCE ── */
-function initHack(g){
-  const secret=[0,1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5).slice(0,4);
-  let current=[], attempts=[];
-  const MAX=5;
-
-  function render(){
-    let html='<div style="font-size:10px;color:rgba(0,255,200,0.4);margin-bottom:6px">crack the 4-digit code ['+(MAX-attempts.length)+' attempts left]</div>';
-    html+='<div class="hack-dots">';
-    for(let i=0;i<4;i++) html+=`<div class="hack-dot${i<current.length?" filled":""}"></div>`;
-    html+='</div>';
-    attempts.forEach(a=>{ html+=`<div class="hack-attempt">[${a.guess.join("")}] &rarr; ${a.exact} exact, ${a.close} close</div>`; });
-    html+='<div class="hack-numpad">';
-    for(let n=0;n<=9;n++) html+=`<button onclick="hackInput(${n})" style="padding:5px 0;font-size:12px">${n}</button>`;
-    html+=`<button onclick="hackDel()" style="padding:5px 0;font-size:12px;grid-column:span 2;border-color:rgba(255,0,170,0.2);color:var(--magenta)">&larr;</button>`;
-    html+=`<button onclick="hackSubmit()" style="padding:5px 0;font-size:12px;grid-column:span 3;border-color:rgba(0,255,200,0.4)">&gt; submit</button>`;
-    html+='</div>';
-    g.innerHTML=html;
-  }
-
-  window.hackInput=n=>{ if(current.length<4){ current.push(n); beep(300+n*40,0.04,"square",0.05); render(); } };
-  window.hackDel=()=>{ if(current.length) current.pop(); render(); };
-  window.hackSubmit=()=>{
-    if(current.length<4) return;
-    let exact=0,close=0;
-    const sc=[...secret], cc=[...current];
-    sc.forEach((v,i)=>{ if(v===cc[i]){exact++;sc[i]=cc[i]=-1;} });
-    sc.forEach((v,i)=>{ if(v===-1) return; const j=cc.indexOf(v); if(j!==-1){close++;cc[j]=-1;} });
-    attempts.push({guess:[...current],exact,close});
-    if(exact===4){
-      playSuccess();
-      g.innerHTML=`<div class="result-ok" style="font-size:12px">&gt; CODE CRACKED<br><b style="color:#fff">${secret.join("")}</b></div>
-        <button onclick="initHack(document.getElementById('gameArea'))" style="margin-top:8px;width:auto;padding:5px 14px">&gt; new code</button>`;
-      addScore(60); return;
-    }
-    if(attempts.length>=MAX){
-      playFail();
-      g.innerHTML=`<div class="result-fail">&gt; ACCESS DENIED<br>code was: <b style="color:#fff">${secret.join("")}</b></div>
-        <button onclick="initHack(document.getElementById('gameArea'))" style="margin-top:8px;width:auto;padding:5px 14px">&gt; retry</button>`;
-      return;
-    }
-    playClick(); current=[]; render();
-  };
-  render();
-}
-
-/* ── CIPHER ── */
-function initCipher(g){
-  const challenges=[
-    {bin:"01001011 01001111 01000100", ans:"KOD", label:"LVL 1 // 3 BYTES"},
-    {bin:"01110011 01101001 01100111 01101101 01100001", ans:"SIGMA", label:"LVL 2 // 5 BYTES"},
-    {bin:"01100111 01101100 01101001 01110100 01100011 01101000", ans:"GLITCH", label:"LVL 3 // 6 BYTES"},
-    {bin:"01110011 01100101 01100011 01101000 01110011 01110011 01101001 01100101 01100010 01100101 01101110", ans:"SECHSSIEBEN", label:"LVL 4 // 11 BYTES — final cipher"}
-  ];
-  let level=0;
-
-  function renderCipher(){
-    const c=challenges[level];
-    g.innerHTML=`<div class="cipher-wrap">
-      <div class="cipher-hint">${c.label}</div>
-      <div class="cipher-code">${c.bin}</div>
-      <div class="cipher-row">
-        <input id="cIn" placeholder="decoded text..." autocomplete="off" spellcheck="false"/>
-        <button class="verify-btn" onclick="checkCipher()">verify</button>
+  <section class="area releases" id="releases">
+    <h2>Releases</h2>
+    <fieldset>
+      <legend class="hidden" data-de="Release wählen">Choose a release</legend>
+      <div class="picker">
+          <label><input type="radio" name="release" id="r-3jU7JRqLmYbGbG4Wttl4jf" checked><img src="assets/covers/3jU7JRqLmYbGbG4Wttl4jf.jpg" width="96" height="96" alt=""><span><strong>11pm</strong><small>November 2025</small></span></label>
+          <label><input type="radio" name="release" id="r-4TB2q52vyw50BNdXh4yJ2H"><img src="assets/covers/4TB2q52vyw50BNdXh4yJ2H.jpg" width="96" height="96" alt=""><span><strong>1yA</strong><small>September 2025</small></span></label>
+          <label><input type="radio" name="release" id="r-096oTr1F16e1rsX6CiKwuS"><img src="assets/covers/096oTr1F16e1rsX6CiKwuS.jpg" width="96" height="96" alt=""><span><strong>ETHER</strong><small data-de="Juli 2025">July 2025</small></span></label>
+          <label><input type="radio" name="release" id="r-3aZScQV3JL8A9gEqRuVaw4"><img src="assets/covers/3aZScQV3JL8A9gEqRuVaw4.jpg" width="96" height="96" alt=""><span><strong>SHATTERED</strong><small data-de="Juni 2025">June 2025</small></span></label>
       </div>
-      <div id="cResult" style="min-height:16px;font-size:11px"></div>
-      ${level>0?'<div style="font-size:10px;color:rgba(0,255,200,0.3)">solved: '+challenges.slice(0,level).map(x=>x.ans).join(" &rarr; ")+'</div>':''}
-    </div>`;
-    document.getElementById("cIn").addEventListener("keydown",e=>{ if(e.key==="Enter") checkCipher(); });
-  }
+    </fieldset>
+      <div class="release is-3jU7JRqLmYbGbG4Wttl4jf">
+        <img class="cover" src="assets/covers/3jU7JRqLmYbGbG4Wttl4jf.jpg" width="640" height="640" alt="11pm cover" data-de-alt="Cover von 11pm">
+        <div class="tracks">
+          <h3>11pm</h3>
+          <ol>
+            <li><a href="https://open.spotify.com/track/7kAepamzdCLX5MKYAvHnuE" target="_blank" rel="noopener"><span>unseen</span><span class="num">4:00</span></a></li>
+            <li><a href="https://open.spotify.com/track/79Fstw6RB81EM1UtVDhbfG" target="_blank" rel="noopener"><span>unheard</span><span class="num">4:00</span></a></li>
+            <li><a href="https://open.spotify.com/track/3LtHk42oK4NIUH5pJp9SLl" target="_blank" rel="noopener"><span>unspoken</span><span class="num">3:59</span></a></li>
+          </ol>
+          <a class="button" href="https://open.spotify.com/album/3jU7JRqLmYbGbG4Wttl4jf" target="_blank" rel="noopener" data-de="11pm auf Spotify hören">Listen to 11pm on Spotify</a>
+        </div>
+      </div>
+      <div class="release is-4TB2q52vyw50BNdXh4yJ2H">
+        <img class="cover" src="assets/covers/4TB2q52vyw50BNdXh4yJ2H.jpg" width="640" height="640" alt="1yA cover" data-de-alt="Cover von 1yA" loading="lazy">
+        <div class="tracks">
+          <h3>1yA</h3>
+          <ol>
+            <li><a href="https://open.spotify.com/track/5Yvb7Tf9yF2Ix5MoGiRqlG" target="_blank" rel="noopener"><span>1yA</span><span class="num">3:54</span></a></li>
+          </ol>
+          <a class="button" href="https://open.spotify.com/album/4TB2q52vyw50BNdXh4yJ2H" target="_blank" rel="noopener" data-de="1yA auf Spotify hören">Listen to 1yA on Spotify</a>
+        </div>
+      </div>
+      <div class="release is-096oTr1F16e1rsX6CiKwuS">
+        <img class="cover" src="assets/covers/096oTr1F16e1rsX6CiKwuS.jpg" width="640" height="640" alt="ETHER cover" data-de-alt="Cover von ETHER" loading="lazy">
+        <div class="tracks">
+          <h3>ETHER</h3>
+          <ol>
+            <li><a href="https://open.spotify.com/track/41jLRPD5gdYpNbvYTfy5Pn" target="_blank" rel="noopener"><span>VISION</span><span class="num">4:20</span></a></li>
+            <li><a href="https://open.spotify.com/track/1GTBJH3zpgGtbYRAHoDNlG" target="_blank" rel="noopener"><span>FRAGMENT</span><span class="num">2:58</span></a></li>
+            <li><a href="https://open.spotify.com/track/4BxBjXzzptHMSGUyGTAfBx" target="_blank" rel="noopener"><span>WEIGHTLESS</span><span class="num">3:25</span></a></li>
+            <li><a href="https://open.spotify.com/track/2feMA3nRcYy7Im2M6YbOBi" target="_blank" rel="noopener"><span>SUMMIT</span><span class="num">2:36</span></a></li>
+            <li><a href="https://open.spotify.com/track/6tOTikW22b5L8Ab8tv9MHX" target="_blank" rel="noopener"><span>LOST</span><span class="num">3:16</span></a></li>
+            <li><a href="https://open.spotify.com/track/0dOb05crIExExMuqgcE9kT" target="_blank" rel="noopener"><span>ECHOES</span><span class="num">3:17</span></a></li>
+            <li><a href="https://open.spotify.com/track/2Vtz8aGOWGZ1HXVr9GGvAF" target="_blank" rel="noopener"><span>HORIZON</span><span class="num">3:29</span></a></li>
+            <li><a href="https://open.spotify.com/track/2cjZZnpN744CSRyxqkwA80" target="_blank" rel="noopener"><span>CANT.ESCAPE</span><span class="num">2:28</span></a></li>
+            <li><a href="https://open.spotify.com/track/1feSIJH4jguPi2JZq9WlaD" target="_blank" rel="noopener"><span>DIE.WITH.THEM</span><span class="num">2:35</span></a></li>
+            <li><a href="https://open.spotify.com/track/73x2usHUDwCOk50SAHBS3b" target="_blank" rel="noopener"><span>STARS</span><span class="num">3:17</span></a></li>
+            <li><a href="https://open.spotify.com/track/6idljdinoz378iZfYTVyOT" target="_blank" rel="noopener"><span>INFINITY</span><span class="num">2:40</span></a></li>
+          </ol>
+          <a class="button" href="https://open.spotify.com/album/096oTr1F16e1rsX6CiKwuS" target="_blank" rel="noopener" data-de="ETHER auf Spotify hören">Listen to ETHER on Spotify</a>
+        </div>
+      </div>
+      <div class="release is-3aZScQV3JL8A9gEqRuVaw4">
+        <img class="cover" src="assets/covers/3aZScQV3JL8A9gEqRuVaw4.jpg" width="640" height="640" alt="SHATTERED cover" data-de-alt="Cover von SHATTERED" loading="lazy">
+        <div class="tracks">
+          <h3>SHATTERED</h3>
+          <ol>
+            <li><a href="https://open.spotify.com/track/4tP3WEcxwjS0WmPVxUQN2J" target="_blank" rel="noopener"><span>INTRO</span><span class="num">1:36</span></a></li>
+            <li><a href="https://open.spotify.com/track/6L6bG6HOlPKB0OtIMFS9Nv" target="_blank" rel="noopener"><span>FOCUS</span><span class="num">3:47</span></a></li>
+            <li><a href="https://open.spotify.com/track/2HpnDUpHKwM63MqaIhIr6M" target="_blank" rel="noopener"><span>RESET</span><span class="num">3:13</span></a></li>
+            <li><a href="https://open.spotify.com/track/7a3nUqvJe4nTYj9i88TShl" target="_blank" rel="noopener"><span>PULL UP</span><span class="num">2:11</span></a></li>
+            <li><a href="https://open.spotify.com/track/7p4Jh0bLqNpnlhLSbzFAQw" target="_blank" rel="noopener"><span>GLIDE</span><span class="num">2:48</span></a></li>
+            <li><a href="https://open.spotify.com/track/42v81dBrzJCt2BXmJthuVi" target="_blank" rel="noopener"><span>LET GO</span><span class="num">2:47</span></a></li>
+            <li><a href="https://open.spotify.com/track/4w5l6JPw9mR0ukKkEN55zn" target="_blank" rel="noopener"><span>NO REGRETS</span><span class="num">3:01</span></a></li>
+            <li><a href="https://open.spotify.com/track/1wC8OOpKAAeO0EWEEh62qK" target="_blank" rel="noopener"><span>IM GOING INSANE</span><span class="num">3:59</span></a></li>
+            <li><a href="https://open.spotify.com/track/26xnYg45m6dnKmRgdVRXcO" target="_blank" rel="noopener"><span>KEEP UP</span><span class="num">4:00</span></a></li>
+          </ol>
+          <a class="button" href="https://open.spotify.com/album/3aZScQV3JL8A9gEqRuVaw4" target="_blank" rel="noopener" data-de="SHATTERED auf Spotify hören">Listen to SHATTERED on Spotify</a>
+        </div>
+      </div>
+  </section>
 
-  window.checkCipher=()=>{
-    const val=(document.getElementById("cIn").value||"").toUpperCase().trim();
-    const r=document.getElementById("cResult");
-    if(val===challenges[level].ans){
-      level++;
-      if(level>=challenges.length){
-        playSuccess(); playSuccess(); playSuccess();
-        document.getElementById("secretReveal").classList.add("active");
-        addScore(200);
-        g.innerHTML='<div class="result-ok" style="font-size:12px">&gt; ALL LAYERS DECODED<br>CLASSIFIED ACCESS GRANTED</div>';
-      } else {
-        playSuccess(); r.innerHTML='<span class="result-ok">&gt; correct. next cipher...</span>';
-        addScore(30);
-        setTimeout(renderCipher,900);
-      }
-    } else {
-      playFail();
-      r.innerHTML='<span class="result-fail">&gt; wrong. retry.</span>';
-      const inp=document.getElementById("cIn");
-      if(inp){ inp.style.borderColor="var(--magenta)"; setTimeout(()=>{ if(inp) inp.style.borderColor="rgba(0,255,200,0.3)"; },600); }
-    }
-  };
-  renderCipher();
-}
+  <section class="area mashups" id="mashups">
+    <div class="side">
+      <h2>Mashups</h2>
+      <p data-de="Meine meistgehörten Mashups, Remixes und Edits auf SoundCloud.">My most played mashups, remixes and edits on SoundCloud.</p>
+      <p class="total"><strong class="num"><span data-de="43.856">43,856</span></strong> <span data-de="Plays über alle 17 Tracks">plays across all 17 tracks</span><small data-de="Stand: 21. Dezember 2026 um 22:39 Uhr">Updated 21 December 2026 at 22:39 CET</small></p>
+      <a class="button" href="https://soundcloud.com/stxve17" target="_blank" rel="noopener" data-de="Alle Tracks auf SoundCloud">All tracks on SoundCloud</a>
+    </div>
+    <ol class="top">
+        <li><a href="https://soundcloud.com/stxve17/maman-jai-mal-best-part-looped" target="_blank" rel="noopener"><strong>maman jai mal - best part looped</strong><span class="num"><span data-de="14.376">14,376</span><small> plays</small></span></a></li>
+        <li><a href="https://soundcloud.com/stxve17/lauter-backfisch" target="_blank" rel="noopener"><strong>Lauter Backfisch</strong><span class="num"><span data-de="14.177">14,177</span><small> plays</small></span></a></li>
+        <li><a href="https://soundcloud.com/stxve17/xoxo-feng-remix" target="_blank" rel="noopener"><strong>xoxo - Feng (Remix)</strong><span class="num"><span data-de="7.032">7,032</span><small> plays</small></span></a></li>
+        <li><a href="https://soundcloud.com/stxve17/crystal-castles-empathy" target="_blank" rel="noopener"><strong>Crystal Castles - Empathy [Remix] [Perfect Loop]</strong><span class="num"><span data-de="2.311">2,311</span><small> plays</small></span></a></li>
+        <li><a href="https://soundcloud.com/stxve17/she-will-x-y-3" target="_blank" rel="noopener"><strong>She Will x Y-3</strong><span class="num"><span data-de="2.218">2,218</span><small> plays</small></span></a></li>
+        <li><a href="https://soundcloud.com/stxve17/lucio-x-my-love-extended" target="_blank" rel="noopener"><strong>Lucio X My Love [extended] [ycurt mix]</strong><span class="num"><span data-de="1.686">1,686</span><small> plays</small></span></a></li>
+    </ol>
+  </section>
 
-/* ── VOID CLICKER ── */
-function initVoid(g){
-  clicks=0;
-  g.innerHTML=`<div class="void-label">void clicks</div><div class="void-count" id="c">0</div><div style="margin-top:6px;font-size:10px;color:rgba(0,255,200,0.3);min-height:14px" id="vMsg"></div>`;
-  const milestones={10:"not bad.",50:"keep going.",100:"sigma energy.",200:"you are the void.",500:"TRANSCENDED"};
-  g.onclick=()=>{
-    clicks++;
-    document.getElementById("c").textContent=clicks;
-    if(clicks%10===0) beep(200+clicks,0.05,"sine",0.05);
-    if(milestones[clicks]){
-      document.getElementById("vMsg").innerHTML='<span class="result-ok">'+milestones[clicks]+'</span>';
-      addScore(clicks);
-      playSuccess();
-    }
-  };
+  <section class="area apps" id="apps">
+    <h2>Apps</h2>
+    <p data-de="Was ich nebenbei baue. Der Code liegt offen auf GitHub.">Things I build on the side. The code is open on GitHub.</p>
+      <section class="group" aria-labelledby="g-Android">
+        <h3 id="g-Android">Android</h3>
+        <ul>
+          <li><a href="https://github.com/theStxve/csmJam" target="_blank" rel="noopener"><img src="assets/apps/csmJam.webp" width="1280" height="640" alt="" loading="lazy"><strong>csmJam</strong><span data-de="Mehrere Handys spielen synchron denselben Song, auch ohne Internet.">Plays the same song in sync on several phones, even without internet.</span></a></li>
+          <li><a href="https://github.com/theStxve/vibeFlow2" target="_blank" rel="noopener"><img src="assets/apps/vibeFlow2.webp" width="1280" height="640" alt="" loading="lazy"><strong>vibeFlow2</strong><span data-de="Live-Wallpaper, das fließt und auf Musik reagiert.">A live wallpaper that flows and reacts to music.</span></a></li>
+          <li><a href="https://github.com/theStxve/EmailBot" target="_blank" rel="noopener"><img src="assets/apps/EmailBot.webp" width="1280" height="640" alt="" loading="lazy"><strong>EmailBot</strong><span data-de="Verschickt E-Mails nach Zeitplan, einmalig oder regelmäßig.">Sends emails on a schedule, once or on repeat.</span></a></li>
+          <li><a href="https://github.com/theStxve/SaD-App" target="_blank" rel="noopener"><img src="assets/apps/SaD-App.webp" width="1280" height="640" alt="" loading="lazy"><strong>Stadt als Dungeon</strong><span data-de="Spiel, das deine Stadt in einen Dungeon verwandelt. Aufgedeckt wird nur, wo du wirklich warst.">A game that turns your city into a dungeon. It only reveals places you have actually been to.</span></a></li>
+          <li><a href="https://github.com/theStxve/sprintende-sprinter" target="_blank" rel="noopener"><img src="assets/apps/sprintende-sprinter.webp" width="1280" height="640" alt="" loading="lazy"><strong>Sprintende Sprinter</strong><span data-de="Ein virtueller Läufer zeigt dir, ob du rechtzeitig ankommst. Fork eines bestehenden Projekts.">A virtual runner shows you whether you will arrive on time. Fork of an existing project.</span></a></li>
+          <li><a href="https://github.com/theStxve/phone-as-cam-app" target="_blank" rel="noopener"><img src="assets/apps/phone-as-cam-app.webp" width="1280" height="640" alt="" loading="lazy"><strong>Phone as Cam</strong><span data-de="Macht aus einem alten Handy eine Überwachungskamera. Fork eines bestehenden Projekts.">Turns an old phone into a security camera. Fork of an existing project.</span></a></li>
+        </ul>
+      </section>
+      <section class="group" aria-labelledby="g-Desktop">
+        <h3 id="g-Desktop">Desktop</h3>
+        <ul>
+          <li><a href="https://github.com/theStxve/autoLoop" target="_blank" rel="noopener"><img src="assets/apps/autoLoop.webp" width="1280" height="640" alt="" loading="lazy"><strong>autoLoop</strong><span data-de="Findet in Videos die Stelle, an der sie sich nahtlos wiederholen.">Finds the point where a video loops seamlessly.</span></a></li>
+          <li><a href="https://github.com/theStxve/AutoEditMaker_customUI" target="_blank" rel="noopener"><img src="assets/apps/AutoEditMaker_customUI.webp" width="1280" height="640" alt="" loading="lazy"><strong>AutoEditMaker</strong><span data-de="Schneidet Clips automatisch auf die Beats eines Songs. Fork eines bestehenden Projekts.">Cuts clips to the beat of a song automatically. Fork of an existing project.</span></a></li>
+          <li><a href="https://github.com/theStxve/alles" target="_blank" rel="noopener"><img src="assets/apps/alles.webp" width="1280" height="640" alt="" loading="lazy"><strong>alles</strong><span data-de="Durchsucht und verwaltet alle Dateien auf dem PC.">Searches and manages every file on your PC.</span></a></li>
+          <li><a href="https://github.com/theStxve/ypriteConv" target="_blank" rel="noopener"><img src="assets/apps/ypriteConv.webp" width="1280" height="640" alt="" loading="lazy"><strong>ypriteConv</strong><span data-de="Wandelt Dateien direkt auf dem eigenen Rechner um.">Converts files right on your own computer.</span></a></li>
+          <li><a href="https://github.com/theStxve/pcStayAwake" target="_blank" rel="noopener"><img src="assets/apps/pcStayAwake.webp" width="1280" height="640" alt="" loading="lazy"><strong>pcStayAwake</strong><span data-de="Hält PC und Bildschirm wach, ohne Adminrechte.">Keeps your PC and screen awake, no admin rights needed.</span></a></li>
+          <li><a href="https://github.com/theStxve/antigravity_notification_2.0" target="_blank" rel="noopener"><img src="assets/apps/antigravity_notification_2.0.webp" width="1280" height="640" alt="" loading="lazy"><strong>Antigravity Notification</strong><span data-de="Spielt einen Ton, sobald Antigravity fertig ist. Fork eines bestehenden Projekts.">Plays a sound as soon as Antigravity is done. Fork of an existing project.</span></a></li>
+          <li><a href="https://github.com/theStxve/flyingFish" target="_blank" rel="noopener"><img src="assets/apps/flyingFish.webp" width="1280" height="640" alt="" loading="lazy"><strong>Flying Fish</strong><span data-de="Kleines Arcade-Spiel: Fische fangen, bevor sie fallen.">A small arcade game: catch the fish before they fall.</span></a></li>
+        </ul>
+      </section>
+      <section class="group" aria-labelledby="g-Browser">
+        <h3 id="g-Browser">Browser</h3>
+        <ul>
+          <li><a href="https://thestxve.github.io/spotMachineGHP/" target="_blank" rel="noopener"><img src="assets/apps/spotMachineGHP.webp" width="1280" height="640" alt="" loading="lazy"><strong>Spotify Time Machine</strong><span data-de="Wertet deinen Spotify-Verlauf aus, komplett im Browser.">Analyses your Spotify history, entirely in the browser.</span></a></li>
+        </ul>
+      </section>
+    <a class="button" href="https://github.com/theStxve?tab=repositories" target="_blank" rel="noopener" data-de="Alle Projekte auf GitHub">All projects on GitHub</a>
+  </section>
+</main>
+<script>
+// Erste passende Browsersprache entscheidet, alles außer Deutsch bleibt Englisch.
+if (/^de/i.test((navigator.languages || [navigator.language]).find((l) => /^(de|en)\b/i.test(l)))) {
+  document.documentElement.lang = 'de';
+  document.querySelectorAll('[data-de]').forEach((e) => { e.textContent = e.dataset.de; });
+  for (const a of ['alt', 'aria-label']) document.querySelectorAll('[data-de-' + a + ']').forEach((e) => e.setAttribute(a, e.getAttribute('data-de-' + a)));
 }
 </script>
 </body>
